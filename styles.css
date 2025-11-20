@@ -1,0 +1,59 @@
+/* SECTION: theme variables */
+:root{
+  --bg: #f5f7fa;
+  --panel-bg: rgba(255,255,255,0.65);
+  --accent: #0066ff;
+  --text: #111;
+  --shadow: 0 6px 18px rgba(20,20,30,0.08);
+  --radius: 12px;
+  --font-size: 14px;
+}
+html,body,#app{height:100%;}
+body{
+  margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:var(--bg);
+  color:var(--text); font-size:var(--font-size);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+/* background handling via CSS variables */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; background-size:cover; background-position:center;
+  filter:var(--bg-filter, blur(6px)); opacity:var(--bg-opacity, 0.25);
+  background-image:var(--bg-image, none);
+}
+
+/* translucent overlay to soften image */
+body::after{ content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(255,255,255,0.2), rgba(248,249,252,0.6)); }
+
+/* Layout */
+#main-ui{display:flex; height:100vh;}
+#sidebar{width:240px; padding:18px; box-sizing:border-box; border-right:1px solid rgba(0,0,0,0.04);}
+#sidebar header h1{margin:0 0 8px 0; font-size:16px}
+#sections-list{display:flex; flex-direction:column; gap:8px;}
+.section-item{display:flex; align-items:center; gap:8px; padding:8px; border-radius:10px; background:var(--panel-bg); box-shadow:var(--shadow); cursor:pointer}
+.section-item.editing{outline:2px dashed rgba(0,0,0,0.06)}
+.section-item .num{width:28px; height:28px; display:grid; place-items:center; background:rgba(0,0,0,0.06); border-radius:8px;}
+.sidebar-actions{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+#content{flex:1; padding:18px; overflow:auto}
+#topbar{display:flex; justify-content:space-between; align-items:center}
+#profile{position:relative}
+#profile-icon{width:40px; height:40px; display:grid; place-items:center; border-radius:999px; background:var(--panel-bg); box-shadow:var(--shadow); cursor:pointer}
+.menu{position:absolute; right:0; top:48px; background:var(--panel-bg); padding:8px; border-radius:8px; box-shadow:var(--shadow)}
+
+.section-header{display:flex; justify-content:space-between; align-items:center; margin:12px 0}
+.boxes{display:flex; flex-wrap:wrap; gap:12px}
+.box{width:320px; min-width:240px; background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55)); padding:12px; border-radius:12px; box-shadow:var(--shadow); backdrop-filter:blur(2px)}
+.box-header{display:flex; justify-content:space-between; gap:8px; align-items:center}
+.box h3{margin:0; font-size:14px}
+.box textarea{width:100%; resize:none; border:0; background:transparent; outline:none; font-family:inherit; font-size:14px;}
+.box .actions{display:flex; gap:6px; margin-top:8px}
+button{background:var(--accent); color:#fff; border:0; padding:8px 10px; border-radius:8px; cursor:pointer}
+button.secondary{background:transparent; color:var(--text); border:1px solid rgba(0,0,0,0.06)}
+.muted{color:rgba(0,0,0,0.45); font-size:13px}
+.center{display:grid; place-items:center; height:100vh}
+.panel{width:360px; background:var(--panel-bg); padding:18px; border-radius:12px; box-shadow:var(--shadow)}
+.hidden{display:none}
+.modal{position:fixed; inset:0; display:grid; place-items:center}
+.modal-panel{background:var(--panel-bg); padding:14px; border-radius:12px; width:320px; box-shadow:var(--shadow)}
+.row{display:flex; gap:8px}
+@media (max-width:800px){#sidebar{display:none} .box{width:100%}}

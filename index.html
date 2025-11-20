@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Template Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- SECTION: auth & initial screens -->
+  <div id="app">
+    <div id="login-screen" class="panel center">
+      <h2 id="login-title">Set a password</h2>
+      <input id="password-input" type="password" placeholder="Enter password" />
+      <input id="password-confirm" type="password" placeholder="Confirm password (only shown on setup)" style="display:none" />
+      <div class="row">
+        <button id="login-btn">Save</button>
+        <button id="logout-btn" style="display:none">Logout</button>
+      </div>
+      <p id="login-msg" class="muted"></p>
+    </div>
+
+    <!-- Main UI (hidden until logged in) -->
+    <div id="main-ui" class="hidden">
+      <aside id="sidebar">
+        <header>
+          <h1>Templates</h1>
+        </header>
+        <nav id="sections-list"></nav>
+        <div class="sidebar-actions">
+          <button id="add-section-btn">+ Add Section</button>
+          <button id="save-all-btn">Save All</button>
+        </div>
+      </aside>
+
+      <main id="content">
+        <div id="topbar">
+          <div class="left"></div>
+          <div class="right">
+            <div id="profile">
+              <div id="profile-icon">👤</div>
+              <div id="profile-menu" class="menu hidden">
+                <button id="change-password-btn">Change Password</button>
+                <button id="toggle-edit-btn">Toggle Edit Mode</button>
+                <button id="style-btn">Style</button>
+                <button id="logout-top-btn">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section id="section-area">
+          <div class="section-header">
+            <h2 id="section-title"></h2>
+            <div class="section-controls">
+              <button id="create-box-btn">+ New Box</button>
+              <button id="save-section-btn">Save Section</button>
+            </div>
+          </div>
+
+          <div id="boxes-container" class="boxes"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Style modal -->
+  <div id="style-modal" class="modal hidden">
+    <div class="modal-panel">
+      <h3>Style</h3>
+      <label>Background image
+        <input id="bg-file" type="file" accept="image/*">
+      </label>
+      <label>Blur <input id="bg-blur" type="range" min="0" max="40" value="6"></label>
+      <label>Opacity <input id="bg-opacity" type="range" min="0" max="1" step="0.01" value="0.25"></label>
+      <label>Font size <input id="font-size" type="range" min="12" max="20" value="14"></label>
+      <label>Font color <input id="font-color" type="color" value="#111111"></label>
+      <div class="row">
+        <button id="save-style-btn">Save Style</button>
+        <button id="close-style-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
